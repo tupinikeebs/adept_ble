@@ -33,11 +33,12 @@
 
     default_transform: keymap_transform_0 {
         compatible = "zmk,matrix-transform";
-        rows = <2>;
-        columns = <4>;
+        // Direct-wired kscan: all six switches report as row 0, columns 0-5.
+        rows = <1>;
+        columns = <6>;
         map = <
             RC(0,0) RC(0,1) RC(0,2) RC(0,3)
-            RC(0,4) RC(0,5)
+            RC(0,4)                 RC(0,5)
         >;
     };
 
@@ -119,10 +120,12 @@
     cs-gpios = <&xiao_d 7 GPIO_ACTIVE_LOW>;
     trackball: trackball@0 {
         status = "okay";
-        compatible = "pixart,pmw3610";
+        compatible = "pixart,pmw3610-alt";
         reg = <0>;
         spi-max-frequency = <2000000>;
         irq-gpios = <&xiao_d 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+        /* CPI counts ball-surface travel, so it does not depend on ball
+         * diameter: 800 CPI feels the same on a 50 mm and a 55 mm ball. */
         cpi = <800>;
         evt-type = <INPUT_EV_REL>;
         x-input-code = <INPUT_REL_X>;
@@ -133,7 +136,7 @@
 };
 
 / {
-  trackball_listener: trackball_listner {
+  trackball_listener: trackball_listener {
     compatible = "zmk,input-listener";
     device = <&trackball>;
     input-processors = <&zip_xy_swap_mapper>;
@@ -153,4 +156,4 @@
         process-next;
     };
   };
-}; 
+};

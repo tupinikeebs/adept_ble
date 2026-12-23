@@ -4,18 +4,14 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: badjeff
       url-base: https://github.com/badjeff
-    # - name: cyboard
-    #   url-base: https://github.com/Cyboard-DigitalTailor
   projects:
+    # Pinned to exact commits: tracking main is what broke this build when the
+    # driver renamed its compatible string and Kconfig symbols. To update, bump
+    # both SHAs together and check the build still passes.
     - name: zmk
       remote: zmkfirmware
-      revision: main
+      revision: 4dd95d7840eb3d5a3f59bb29fbf1ab054715ef85 # main, 2026-10-09 (Zephyr 4.1)
       import: app/west.yml
-    - name: zmk-pmw3610-driver
-      remote: badjeff
-      revision: main
-    # - name: zmk-pmw3610-driver
-    #   remote: cyboard
-    #   revision: startup_optimization
+    # The PMW3610 driver now lives in drivers/pmw3610 (badjeff 44b4a76 plus init retry).
   self:
     path: config

@@ -1,4 +1,4 @@
 memo.md
 *.zip
 *.uf2
-firmware/
+firmware/__pycache__/
